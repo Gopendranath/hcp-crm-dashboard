@@ -1,0 +1,114 @@
+### Health Check
+GET http://localhost:8000/
+
+### Create HCP
+POST http://localhost:8000/hcps/
+Content-Type: application/json
+
+{
+  "name": "Dr. John Smith",
+  "specialization": "Cardiologist",
+  "hospital": "City Hospital",
+  "email": "john.smith@example.com",
+  "phone": "555-1234",
+  "territory": "North"
+}
+
+### List All HCPs
+GET http://localhost:8000/hcps/
+
+### List HCPs with search filter
+GET http://localhost:8000/hcps/?search=John
+
+### List HCPs with specialization filter
+GET http://localhost:8000/hcps/?specialization=Cardiologist
+
+### Get Specific HCP
+@hcp_id = 7cd6af80-d641-410b-966c-9175b6cd79f6
+GET http://localhost:8000/hcps/{{hcp_id}}
+
+### Create Material
+POST http://localhost:8000/materials/
+Content-Type: application/json
+
+{
+  "name": "Heart Medication Brochure",
+  "type": "Brochure",
+  "description": "Educational brochure about heart medications"
+}
+
+### List All Materials
+GET http://localhost:8000/materials/
+
+### List Materials by type
+GET http://localhost:8000/materials/?type=Brochure
+
+### Create Interaction
+POST http://localhost:8000/interactions/
+Content-Type: application/json
+
+{
+  "hcp_id": "7cd6af80-d641-410b-966c-9175b6cd79f6",
+  "interaction_type": "Meeting",
+  "date": "2025-01-15",
+  "time": "10:00",
+  "attendees": ["Dr. John Smith", "Jane Doe"],
+  "topics_discussed": "New medication launch",
+  "materials_shared": ["Brochure"],
+  "sentiment": "Positive",
+  "outcomes": "HCP interested",
+  "follow_up_actions": "Send samples"
+}
+
+### Create Minimal Interaction
+POST http://localhost:8000/interactions/
+Content-Type: application/json
+
+{
+  "hcp_id": "7cd6af80-d641-410b-966c-9175b6cd79f6",
+  "interaction_type": "Meeting"
+}
+
+### List All Interactions
+GET http://localhost:8000/interactions/
+
+### List Interactions by HCP
+GET http://localhost:8000/interactions/?hcp_id=7cd6af80-d641-410b-966c-9175b6cd79f6
+
+### List Interactions by type
+GET http://localhost:8000/interactions/?interaction_type=Meeting
+
+### List Interactions by date
+GET http://localhost:8000/interactions/?date=2025-01-15
+
+### Get Specific Interaction
+@interaction_id = 9eee4704-56f6-4c82-92cd-01530d9fbd56
+GET http://localhost:8000/interactions/{{interaction_id}}
+
+### Update Interaction (Partial)
+PUT http://localhost:8000/interactions/{{interaction_id}}
+Content-Type: application/json
+
+{
+  "sentiment": "Neutral",
+  "outcomes": "Follow-up scheduled"
+}
+
+### Delete Interaction
+DELETE http://localhost:8000/interactions/{{interaction_id}}
+
+### Create Sample Distribution
+POST http://localhost:8000/samples/
+Content-Type: application/json
+
+{
+  "interaction_id": "c2b2c317-d7d5-4733-93b6-0dbf5072fb30",
+  "material_id": "80665ce0-a2d3-4a69-a92a-edbbbc1ce516",
+  "quantity": 10
+}
+
+### List All Samples
+GET http://localhost:8000/samples/
+
+### Get Samples by Interaction
+GET http://localhost:8000/samples/c2b2c317-d7d5-4733-93b6-0dbf5072fb30
