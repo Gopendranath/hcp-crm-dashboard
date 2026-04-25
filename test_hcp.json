@@ -1,1 +1,8 @@
-{"name":"Dr. John Smith","specialization":"Cardiologist","hospital":"City Hospital","email":"john.smith@example.com","phone":"555-1234","territory":"North"}
+{
+    "name": "Dr. John Smith",
+    "specialization": "Cardiologist",
+    "hospital": "City Hospital",
+    "email": "john.smith@example.com",
+    "phone": "555-1234",
+    "territory": "North"
+}

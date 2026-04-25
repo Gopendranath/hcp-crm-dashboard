@@ -10,6 +10,7 @@ import os
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 engine = create_async_engine(DATABASE_URL, echo=True)
 

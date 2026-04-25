@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, delete
 from app.database import get_db
 from app.models.interaction import Interaction
 from app.models.hcp import HCP
+from app.models.sample import SampleDistributed
 from app.schemas.interaction import InteractionCreate, InteractionUpdate, InteractionResponse
 from typing import Optional, List
 import json
@@ -108,6 +109,9 @@ async def delete_interaction(interaction_id: str, db: AsyncSession = Depends(get
     
     if not interaction:
         raise HTTPException(status_code=404, detail="Interaction not found")
+    
+    # Delete related samples_distributed records first
+    await db.execute(delete(SampleDistributed).where(SampleDistributed.interaction_id == interaction_id))
     
     await db.delete(interaction)
     await db.commit()

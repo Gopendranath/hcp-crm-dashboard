@@ -112,3 +112,60 @@ GET http://localhost:8000/samples/
 
 ### Get Samples by Interaction
 GET http://localhost:8000/samples/c2b2c317-d7d5-4733-93b6-0dbf5072fb30
+
+### Chat - Log Interaction
+POST http://localhost:8000/chat/
+Content-Type: application/json
+
+{
+  "message": "I met Dr. Sarah Johnson today at City Hospital. We discussed the new cardiovascular drug. She seemed interested and asked for clinical trial data. The sentiment was positive.",
+  "conversation_history": []
+}
+
+### Chat - Analyze Sentiment
+POST http://localhost:8000/chat/
+Content-Type: application/json
+
+{
+  "message": "What was the sentiment of my last interaction with Dr. Smith?",
+  "conversation_history": []
+}
+
+### Chat - Suggest Follow-ups
+POST http://localhost:8000/chat/
+Content-Type: application/json
+
+{
+  "message": "Suggest some follow-up actions for my interaction where we discussed the new oncology treatment",
+  "conversation_history": []
+}
+
+### Chat - Summarize Interaction
+POST http://localhost:8000/chat/
+Content-Type: application/json
+
+{
+  "message": "Summarize this interaction: We met for 30 minutes, discussed three different products, the HCP expressed concerns about side effects, we agreed to send additional clinical data, and scheduled a follow-up meeting next month.",
+  "conversation_history": []
+}
+
+### Chat - Edit Interaction
+POST http://localhost:8000/chat/
+Content-Type: application/json
+
+{
+  "message": "Edit interaction abc-123 to change the sentiment to Positive",
+  "conversation_history": []
+}
+
+### Chat - Multi-turn Conversation
+POST http://localhost:8000/chat/
+Content-Type: application/json
+
+{
+  "message": "I met Dr. Williams yesterday",
+  "conversation_history": [
+    {"role": "user", "content": "Hi, I need help logging an interaction"},
+    {"role": "assistant", "content": "Sure! Please tell me about the interaction"}
+  ]
+}

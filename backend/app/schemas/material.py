@@ -12,6 +12,12 @@ class MaterialCreate(MaterialBase):
     pass
 
 
+class MaterialUpdate(BaseModel):
+    name: Optional[str] = Field(None, description="Material name")
+    type: Optional[str] = Field(None, description="Material type (Brochure/Sample/PDF/Video)")
+    description: Optional[str] = Field(None, description="Material description")
+
+
 class MaterialResponse(MaterialBase):
     id: str
 

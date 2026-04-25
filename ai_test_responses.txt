@@ -1,0 +1,53 @@
+AI Assistant Test Responses
+============================
+
+1. BRIEF MESSAGES (Should ask follow-up questions):
+   - "I met Dr. Williams yesterday"
+   - "Met with Dr. Johnson"
+   - "Spoke to Dr. Smith"
+   - "Had a call with Dr. Brown"
+
+2. DETAILED INTERACTION LOGGING (Should log interaction):
+   - "Met Dr. Sarah Johnson today at City Hospital, discussed new cardiovascular drug, positive sentiment, shared brochure, agreed to send clinical trial data"
+   - "Called Dr. John Smith regarding the new oncology treatment, he expressed concerns about side effects, I promised to send additional safety data, neutral sentiment"
+   - "Visited Dr. Emily Brown at Memorial Hospital, presented three new products, she was interested in the diabetes medication, shared samples, positive sentiment"
+
+3. EDIT INTERACTIONS (Should edit existing interaction):
+   - "Edit interaction abc-123 to change the sentiment to Positive"
+   - "Update interaction xyz-789 to add that we discussed pricing concerns"
+   - "Change the interaction type to Call for interaction def-456"
+
+4. ASK FOR FOLLOW-UP SUGGESTIONS (Should suggest follow-ups):
+   - "Suggest some follow-up actions for my interaction where we discussed the new oncology treatment"
+   - "What follow-ups should I do after meeting with Dr. Johnson about cardiovascular drug?"
+   - "Give me follow-up ideas for my interaction where the HCP had concerns about side effects"
+
+5. SUMMARIZE INTERACTIONS (Should summarize):
+   - "Summarize this interaction: We met for 30 minutes, discussed three different products, the HCP expressed concerns about side effects, we agreed to send additional clinical data, and scheduled a follow-up meeting next month."
+   - "Can you summarize: Had a call with Dr. Smith, discussed product efficacy and safety, he requested more information, neutral sentiment, agreed to send brochure"
+
+6. ANALYZE SENTIMENT (Should analyze sentiment):
+   - "What was the sentiment of the interaction where Dr. Johnson expressed concerns about pricing?"
+   - "Analyze the sentiment of my meeting with Dr. Williams"
+   - "How did the interaction with Dr. Brown go sentiment-wise?"
+
+7. GREETINGS (Should not call tools, just respond naturally):
+   - "Hi"
+   - "Hello"
+   - "Hey there"
+   - "Good morning"
+
+8. UNCLEAR INTENT (Should ask clarifying questions):
+   - "I need help"
+   - "Can you help me?"
+   - "Not sure what to do"
+   - "What should I do?"
+
+9. MULTI-TURN CONVERSATION (After initial follow-up):
+   - "We discussed the new diabetes medication"
+   - "The outcome was that she agreed to try it"
+   - "Yes, I shared the brochure"
+   - "Positive sentiment"
+
+10. COMPLEX INTERACTION (Should log with multiple details):
+    - "Met Dr. Robert Wilson at St. Mary's Hospital for 45 minutes, discussed the new oncology treatment protocol, cardiovascular drug efficacy, and diabetes medication options, shared brochures and samples, HCP was very interested in the oncology treatment, expressed some concerns about cardiovascular drug side effects, agreed to schedule another meeting next week with the clinical team, positive overall sentiment, follow-up: send clinical trial data and schedule team meeting"
